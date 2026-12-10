@@ -1,0 +1,118 @@
+{
+  "model_version": "lead_intake_lr_4",
+  "models": {
+    "both": {
+      "weights": {
+        "Source_Group": {
+          "direct": -0.4546006325643186,
+          "organic": -0.20904117568256858,
+          "referral": 1.5945377241363603,
+          "search": 0.05555876646560683,
+          "social": -0.8376725425476034
+        },
+        "Occupation_Group": {
+          "student": -0.23757926752347847,
+          "unemployed": -0.34713156550046953,
+          "working": 2.543141986607217
+        }
+      },
+      "intercept": 0.07767153660253934,
+      "training_rows": 4370
+    },
+    "source": {
+      "weights": {
+        "Source_Group": {
+          "direct": -0.33592104388000815,
+          "organic": -0.12185597061851616,
+          "referral": 1.738713277815376,
+          "search": -0.03565320804087713,
+          "social": -0.9064706943718563
+        }
+      },
+      "intercept": -0.3804940497707989,
+      "training_rows": 5839
+    },
+    "occupation": {
+      "weights": {
+        "Occupation_Group": {
+          "student": -0.5464191997547836,
+          "unemployed": -0.29303397105063,
+          "working": 2.5091947083978754
+        }
+      },
+      "intercept": 0.03467031242301061,
+      "training_rows": 5236
+    }
+  },
+  "evaluation": {
+    "data": "dataset/archive/Lead Scoring.csv",
+    "sha256": "1426dffd94246b8c7f08d1080d9c04115a0c4b67eadcba1ed9d2fa10d3762802",
+    "seed": 42,
+    "train": 7392,
+    "holdout": 1848,
+    "scored": 1663,
+    "abstained": 185,
+    "model": {
+      "n": 1663,
+      "k": 333,
+      "prevalence": 0.41611545399879735,
+      "precision_top20pct": 0.6999074001955847,
+      "lift_top20pct": 1.6820028996029732,
+      "average_precision": 0.6177560053531912,
+      "roc_auc": 0.6817944375323693,
+      "brier": 0.2147691182283861
+    },
+    "source_only_baseline": {
+      "n": 1663,
+      "k": 333,
+      "prevalence": 0.41611545399879735,
+      "precision_top20pct": 0.5411840411840412,
+      "lift_top20pct": 1.3005622261402607,
+      "average_precision": 0.5015635519762747,
+      "roc_auc": 0.6001544799176107,
+      "brier": 0.2313249656173718
+    },
+    "random_baseline": {
+      "n": 1663,
+      "k": 333,
+      "prevalence": 0.41611545399879735,
+      "precision_top20pct": 0.4161154539987973,
+      "lift_top20pct": 0.9999999999999999,
+      "average_precision": 0.41611545399879735,
+      "roc_auc": 0.5,
+      "brier": 0.24390579848583552
+    },
+    "top20_difference_bootstrap_95pct": [
+      0.12834811843573218,
+      0.18907733680078737
+    ],
+    "occupation_audit": {
+      "student": {
+        "holdout_rows": 39,
+        "scored": 39,
+        "label_rate": 0.38461538461538464
+      },
+      "unemployed": {
+        "holdout_rows": 1098,
+        "scored": 1098,
+        "label_rate": 0.4371584699453552
+      },
+      "unknown": {
+        "holdout_rows": 568,
+        "scored": 383,
+        "label_rate": 0.16549295774647887
+      },
+      "working": {
+        "holdout_rows": 143,
+        "scored": 143,
+        "label_rate": 0.8601398601398601
+      }
+    },
+    "profile_counts": {
+      "both": 1065,
+      "source": 383,
+      "occupation": 215
+    },
+    "sklearn": "1.4.0"
+  }
+}
