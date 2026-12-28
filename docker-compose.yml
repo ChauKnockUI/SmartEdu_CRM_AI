@@ -3,7 +3,6 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: smartedu_crm_ai
     restart: unless-stopped
     ports:
       - "8000:8000"

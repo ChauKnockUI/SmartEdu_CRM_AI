@@ -14,8 +14,16 @@ LABELS = {
 }
 ALIASES = {
     "crm_lead_source": {"google_ads": "google", "website_organic": "organic search", "referral": "reference"},
-    "current_occupation": {"student_y1_y2": "student", "student_y3_y4": "student", "working_professional": "working professional"},
+    # high_school is approximated as student. CRM "other" is left unscored on purpose: the model's
+    # "other" weight was learnt from only 16 leads.
+    "current_occupation": {"student_y1_y2": "student", "student_y3_y4": "student", "high_school": "student",
+                           "working_professional": "working professional", "other": ""},
     "course_interest": {"finance management": "finance_or_accounting", "accounts": "finance_or_accounting"},
+    # CRM study_purpose codes. study_abroad and pass_exam are learning goals rather than job goals,
+    # so they are approximated as "knowledge gain".
+    "study_goal": {"career": "getting better jobs", "improve": "knowledge gain", "hobby": "others",
+                   "career_advancement": "required for getting promotion",
+                   "study_abroad": "knowledge gain", "pass_exam": "knowledge gain"},
 }
 
 

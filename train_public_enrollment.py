@@ -1,8 +1,9 @@
-"""Retrain the six-field offline lead ranking model from the prepared CSV."""
+"""Retrain the six-field offline lead ranking model from the prepared CSV (dataset/leads.csv)."""
 import argparse
 import hashlib
 import io
 import json
+import math
 from pathlib import Path
 
 import pandas as pd
@@ -12,12 +13,29 @@ from scipy.special import expit
 from sklearn.feature_extraction import DictVectorizer
 from sklearn.linear_model import LogisticRegression
 
-from train_lead_intake import metrics
+from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_score
 
 FIELDS = [
     "course_interest", "preferred_start", "study_goal",
     "self_reported_channel", "crm_lead_source", "current_occupation",
 ]
+
+
+def top_rate(labels, scores):
+    """Precision in the top 20% of scores; ties at the boundary share the remaining slots."""
+    k = math.ceil(len(labels) * .2)
+    boundary = np.partition(scores, -k)[-k]
+    above = scores > boundary
+    return (labels[above].sum() + (k - above.sum()) * labels[scores == boundary].mean()) / k
+
+
+def metrics(y, scores):
+    y, scores = np.asarray(y), np.asarray(scores)
+    k = math.ceil(len(y) * .2)
+    precision = top_rate(y, scores)
+    return {"n": len(y), "k": k, "prevalence": float(y.mean()), "precision_top20pct": float(precision),
+            "lift_top20pct": float(precision / y.mean()), "average_precision": float(average_precision_score(y, scores)),
+            "roc_auc": float(roc_auc_score(y, scores)), "brier": float(brier_score_loss(y, scores))}
 
 
 def benchmark(data, fields):
