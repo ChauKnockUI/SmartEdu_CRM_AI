@@ -39,6 +39,20 @@ class EnrollmentEndpointTests(unittest.TestCase):
         self.assertEqual(crm["active_features"], ["crm_lead_source", "current_occupation"])
         self.assertEqual(crm["scoring_stage"], "post_contact")
 
+    def test_crm_study_purpose_aliases(self):
+        for crm, public in [("career", "getting better jobs"), ("improve", "knowledge gain"), ("hobby", "others"),
+                            ("career_advancement", "required for getting promotion"),
+                            ("study_abroad", "knowledge gain"), ("pass_exam", "knowledge gain")]:
+            self.assertEqual(self.score(study_goal=crm)["probability"], self.score(study_goal=public)["probability"])
+
+    def test_crm_occupation_aliases(self):
+        self.assertEqual(self.score(current_occupation="high_school")["probability"],
+                         self.score(current_occupation="student")["probability"])
+        self.assertEqual(self.score(current_occupation="unemployed", crm_lead_source="google")["active_features"],
+                         ["crm_lead_source", "current_occupation"])
+        # CRM "other" must not borrow the weakly estimated "other" weight.
+        self.assertEqual(self.score(current_occupation="other", crm_lead_source="google")["active_features"], ["crm_lead_source"])
+
     def test_no_known_value_and_unavailable_model(self):
         with self.assertRaises(HTTPException) as error:
             self.score(course_interest="IELTS")
